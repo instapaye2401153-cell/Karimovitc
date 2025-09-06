@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کَهَرِيمُۆفِيتش</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #111;
+    color: #ccc;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* كلمات تتحرك في الخلفية */
+.floating-text {
+    position: absolute;
+    font-size: 5em;
+    font-weight: bold;
+    color: #fff;
+    animation: float 20s linear infinite;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh) translateX(0);}
+    100% {transform: translateY(-10vh) translateX(100vw);}
+}
+
+header {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 2.5em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.tab {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #333, #111);
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 10px 10px 25px #000, -10px -10px 25px #222;
+    transition: all 0.3s;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+
+.tab:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 0 35px #fff, 0 0 50px #fff inset;
+}
+
+.tab.active {
+    background-color: #555;
+    color: #000;
+    box-shadow: 0 0 25px #fff, 0 0 35px #fff inset;
+}
+
+.tab i { font-size: 2.5em; margin-bottom: 10px; }
+
+section {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: #222;
+    box-shadow: 10px 10px 25px #000, -10px -10px 25px #222;
+    display: none;
+    position: relative;
+    z-index: 1;
+}
+
+section.active { display: block; }
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1em;
+}
+
+input, select, textarea {
+    background-color: #222;
+    color: #ccc;
+    box-shadow: inset 5px 5px 10px #000, inset -5px -5px 10px #111;
+}
+
+button {
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+button:hover {
+    background-color: #ccc;
+    transform: scale(1.05);
+}
+
+label { color: #fff; }
+.form-footer { text-align: center; color: #aaa; margin-top: 5px; }
+footer { text-align: center; padding: 15px; color: #888; background-color: #111; }
+
+.star-rating { text-align: center; margin: 10px 0 20px; }
+.star {
+    font-size: 2em;
+    color: #555;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: color 0.3s;
+}
+.star.selected { color: gold; }
+
+/* أيقونات الأجهزة */
+#deviceSwitch { position: fixed; top:10px; right:10px; z-index: 999; display: flex; gap:10px; }
+#deviceSwitch i { cursor: pointer; font-size: 1.5em; color:#fff; transition:0.3s; }
+#deviceSwitch i:hover { color: gold; }
+
+/* محاكاة الأجهزة */
+body.phone-view section, body.phone-view .tabs { max-width: 360px; margin:20px auto; transform: scale(0.9); }
+body.tablet-view section, body.tablet-view .tabs { max-width: 768px; margin:30px auto; transform: scale(0.95); }
+body.laptop-view section, body.laptop-view .tabs { max-width: 1000px; margin:40px auto; transform: scale(1); }
+
+/* Responsive */
+@media (max-width: 768px) { .tab { width: 140px; height: 140px; } header { font-size: 2em; } }
+@media (max-width: 480px) { .tab { width: 120px; height: 120px; } .star { font-size: 1.5em; } button { font-size: 1em; padding:14px; } }
+</style>
+</head>
+<body class="laptop-view">
+
+<div class="floating-text" style="top:5%; left:10%;">HTML</div>
+<div class="floating-text" style="top:20%; left:40%;">C++</div>
+<div class="floating-text" style="top:35%; left:70%;">Java</div>
+<div class="floating-text" style="top:50%; left:15%;">HTML</div>
+<div class="floating-text" style="top:65%; left:60%;">C++</div>
+<div class="floating-text" style="top:80%; left:30%;">Java</div>
+
+<header>کَهَرِيمُۆفِيتش</header>
+
+<div id="deviceSwitch">
+    <i class="fas fa-mobile-alt" title="الهاتف"></i>
+    <i class="fas fa-tablet-alt" title="الآيباد"></i>
+    <i class="fas fa-laptop" title="اللابتوب"></i>
+</div>
+
+<div class="tabs">
+    <div class="tab active" onclick="openTab('register')"><i class="fas fa-user-edit"></i><h2>التسجيل</h2></div>
+    <div class="tab" onclick="openTab('options')"><i class="fas fa-laptop-code"></i><h2>اختيارات الموقع</h2></div>
+    <div class="tab" onclick="openTab('about')"><i class="fas fa-info-circle"></i><h2>عنّي</h2></div>
+</div>
+
+<section id="register" class="active">
+    <h2>التسجيل / الطلب</h2>
+    <form id="orderForm">
+        <input type="text" id="name" placeholder="الاسم الثلاثي فقط" required>
+        <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+        <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+        <textarea id="message" placeholder="ملاحظات أو وصف الطلب"></textarea>
+
+        <div class="star-rating">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <input type="hidden" id="ratingValue" value="0">
+
+        <button type="submit">إرسال على WhatsApp</button>
+        <div class="form-footer">تم الإنشاء من قبل كريم أحمد</div>
+    </form>
+</section>
+
+<section id="options">
+    <h2>اختيارات الموقع</h2>
+    <label>نوع الموقع:</label>
+    <select id="siteType">
+        <option>موقع شخصي</option>
+        <option>متجر إلكتروني</option>
+        <option>موقع شركة</option>
+        <option>مدونة شخصية</option>
+    </select>
+    <label>مجال الموقع:</label>
+    <select id="siteField">
+        <option>تعليمي</option>
+        <option>تجاري</option>
+        <option>خدمات</option>
+        <option>تقني</option>
+    </select>
+    <label>تخصص الموقع:</label>
+    <select id="siteSpecialty">
+        <option>HTML & CSS</option>
+        <option>JavaScript</option>
+        <option>PHP / Node.js</option>
+        <option>WordPress</option>
+    </select>
+</section>
+
+<section id="about">
+    <h2>عنّي</h2>
+    <p>مصمم ومطور مواقع محترف يسعى لتقديم حلول رقمية مبتكرة وجذابة. يمتلك خبرة واسعة في بناء مواقع احترافية وسهلة الاستخدام مع التركيز على تجربة المستخدم وتصميم واجهات جذابة. هدفه تمكين العملاء من إبراز أفكارهم ومشاريعهم عبر الإنترنت بشكل احترافي وعصري.</p>
+</section>
+
+<footer>© جميع الحقوق محفوظة لموقع کَهَرِيمُۆفِيتش</footer>
+
+<script>
+function openTab(tabId) {
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.querySelector(`[onclick="openTab('${tabId}')"]`).classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+    window.scrollTo({top: document.getElementById(tabId).offsetTop - 20, behavior: 'smooth'});
+}
+
+// أيقونات الأجهزة
+const deviceIcons = document.querySelectorAll('#deviceSwitch i');
+deviceIcons[0].addEventListener('click', () => { document.body.classList.remove('tablet-view','laptop-view'); document.body.classList.add('phone-view'); });
+deviceIcons[1].addEventListener('click', () => { document.body.classList.remove('phone-view','laptop-view'); document.body.classList.add('tablet-view'); });
+deviceIcons[2].addEventListener('click', () => { document.body.classList.remove('phone-view','tablet-view'); document.body.classList.add('laptop-view'); });
+
+// نجوم التقييم
+const stars = document.querySelectorAll('.star');
+const ratingInput = document.getElementById('ratingValue');
+stars.forEach(star => {
+    star.addEventListener('click', () => {
+        ratingInput.value = star.getAttribute('data-value');
+        stars.forEach(s => { s.classList.remove('selected'); });
+        for(let i=0;i<ratingInput.value;i++){ stars[i].classList.add('selected'); }
+    });
+});
+
+// التحقق من الفورم والإرسال على WhatsApp
+const form = document.getElementById('orderForm');
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const rating = ratingInput.value;
+
+    // تحقق الاسم ثلاثي
+    if(name.split(' ').length !== 3){ alert('الرجاء إدخال الاسم الثلاثي فقط'); return; }
+    // تحقق البريد
+    if(!/^\S+@\S+\.\S+$/.test(email)){ alert('الرجاء إدخال بريد إلكتروني صحيح'); return; }
+    // تحقق الرقم
+    if(!/^\+?\d{10,15}$/.test(phone)){ alert('الرجاء إدخال رقم هاتف صحيح'); return; }
+    // تحقق التقييم
+    if(rating==0){ alert('الرجاء اختيار تقييم النجوم'); return; }
+
+    const siteType = document.getElementById('siteType').value;
+    const siteField = document.getElementById('siteField').value;
+    const siteSpecialty = document.getElementById('siteSpecialty').value;
+
+    const text = `الاسم: ${name}\nالبريد: ${email}\nرقم الهاتف: ${phone}\nملاحظات: ${message}\nنوع الموقع: ${siteType}\nمجال الموقع: ${siteField}\nتخصص الموقع: ${siteSpecialty}\nتقييم: ${rating} نجوم`;
+    const whatsappNumber = "+201557721485";
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    window.open(url,'_blank');
+});
+</script>
+
+</body>
+</html>
